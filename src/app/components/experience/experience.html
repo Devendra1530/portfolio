@@ -1,0 +1,60 @@
+<section id="experience" class="experience section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Professional Experience</h2>
+            <p class="section-subtitle">My journey in web development</p>
+        </div>
+
+        <div class="timeline">
+            <!-- Current Position -->
+            <div class="timeline-item" *ngFor="let job of experiences; let i = index">
+                <div class="timeline-marker">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-line" *ngIf="i !== experiences.length - 1"></div>
+                </div>
+
+                <div class="timeline-content card">
+                    <div class="timeline-header">
+                        <div class="company-info">
+                            <div class="company-logo">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="company-name">{{ job.company }}</h3>
+                                <div class="job-meta">
+                                    <span class="job-duration">{{ job.duration }}</span>
+                                    <span class="job-type" *ngIf="job.current">Current</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="projects">
+                        <div class="project" *ngFor="let project of job.projects">
+                            <div class="project-header">
+                                <h4 class="project-title">{{ project.title }}</h4>
+                                <div class="tech-tags">
+                                    <span class="badge" *ngFor="let tech of project.technologies">{{ tech }}</span>
+                                </div>
+                            </div>
+                            <p class="project-description">{{ project.description }}</p>
+
+                            <div class="responsibilities">
+                                <h5>Key Responsibilities:</h5>
+                                <ul>
+                                    <li *ngFor="let responsibility of project.responsibilities">{{ responsibility }}
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

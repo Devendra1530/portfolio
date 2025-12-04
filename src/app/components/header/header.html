@@ -1,0 +1,22 @@
+<header class="header">
+  <nav class="nav-container container">
+    <div class="logo">
+      <span class="logo-text">RD</span>
+    </div>
+
+    <div class="nav-menu" [class.active]="menuOpen">
+      <a routerLink="/" class="nav-link" (click)="closeMenu()">Home</a>
+      <a routerLink="/about" class="nav-link" (click)="closeMenu()">About</a>
+      <a routerLink="/experience" class="nav-link" (click)="closeMenu()">Experience</a>
+      <a routerLink="/skills" class="nav-link" (click)="closeMenu()">Skills</a>
+      <a routerLink="/education" class="nav-link" (click)="closeMenu()">Education</a>
+      <a routerLink="/contact" class="nav-link btn-primary" (click)="closeMenu()">Contact</a>
+    </div>
+
+    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="menuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</header>
